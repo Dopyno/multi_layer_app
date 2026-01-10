@@ -8,11 +8,16 @@ app.use(cors());
 app.use(express.json());
 
 // Configure MySQL connection
+const DB_HOST = process.env.DB_HOST || 'localhost';
+const DB_NAME = process.env.DB_NAME || 'mydb';
+const DB_USER = process.env.DB_USER || 'myapp_user';
+const DB_PASS = process.env.DB_PASS || process.env.DB_PASSWORD || 'myapp_password';
+
 const db = mysql.createConnection({
-  host: process.env.DB_HOST || 'localhost',
-  user: process.env.DB_USER || 'myapp_user',
-  password: process.env.DB_PASS || process.env.DB_PASSWORD || 'myapp_password',
-  database: process.env.DB_NAME || 'mydb',
+  host: DB_HOST,
+  user: DB_USER,
+  password: DB_PASS,
+  database: DB_NAME,
 });
 
 // Connect to MySQL
@@ -51,3 +56,4 @@ app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
 
 });
+
