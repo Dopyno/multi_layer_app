@@ -9,10 +9,10 @@ app.use(express.json());
 
 // Configure MySQL connection
 const db = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: process.env.DB_PASSWORD, // Use environment variable for the DB password
-    database: 'mydb'
+  host: process.env.DB_HOST || 'localhost',
+  user: process.env.DB_USER || 'myapp_user',
+  password: process.env.DB_PASS || process.env.DB_PASSWORD || 'myapp_password',
+  database: process.env.DB_NAME || 'mydb',
 });
 
 // Connect to MySQL
@@ -49,4 +49,5 @@ app.post('/api/data', (req, res) => {
 const PORT = 5000;
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
+
 });
