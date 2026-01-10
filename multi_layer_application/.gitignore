@@ -1,0 +1,46 @@
+cat > .gitignore << 'EOF'
+# Node modules
+node_modules/
+package-lock.json
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+*.log.*
+
+# Environment variables (IMPORTANT!)
+.env
+.env.local
+.env.production
+
+# Build outputs
+.next/
+build/
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# PM2
+.pm2/
+dump.pm2
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Backup files
+*.backup
+*.bak
+EOF
